@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Para ti ❤️</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: #2b2b2b;
+    font-family: monospace;
+    padding: 40px;
+}
+
+#terminal {
+    max-width: 700px;
+    margin: auto;
+    white-space: pre-line;
+    min-height: 220px;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-shadow: 0 0 2px rgba(255,255,255,0.6);
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 22px;
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    font-family: monospace;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #ff2e55;
+}
+</style>
+</head>
+
+<body>
+
+<div id="terminal"></div>
+
+<button onclick="iniciar()">INICIAR SISTEMA ❤️</button>
+
+<script>
+const texto = [
+"> sistema emocional activado...",
+"> fecha clave: 24 de enero",
+"",
+"> evento registrado:",
+"aaron se sienta en frente de noa",
+"ella pregunta: ¿tú quién eres?",
+"",
+"> respuesta interna de aaron:",
+"qué guapa esta chica",
+"",
+"> conexión iniciada...",
+"",
+"> primer beso detectado en 8M",
+"noche + cercanía + emoción intensa",
+"",
+"> resultado:",
+"enamorada de aaron",
+"pareja = 12M",
+"",
+"> análisis de usuario:",
+"- honestidad: increíble",
+"- autenticidad: total",
+"- admiración: creciente",
+"",
+"> conclusión del sistema:",
+"enséñame, rehazme a fondo, avívame como quien enciende un fuego (Rafael Cadenas, Enséñame) ❤️",
+"",
+"> estado final:",
+"amor = real"
+];
+
+let i = 0;
+let j = 0;
+
+function beep() {
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.value = 800;
+        gain.gain.value = 0.03;
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        osc.stop(ctx.currentTime + 0.02);
+    } catch (e) {
+        // si el navegador lo bloquea, no rompe nada
+    }
+}
+
+function escribir() {
+    const t = document.getElementById("terminal");
+
+    if (i < texto.length) {
+        if (j < texto[i].length) {
+            t.innerHTML += texto[i][j];
+            j++;
+            setTimeout(escribir, 28);
+        } else {
+            t.innerHTML += "\n";
+            i++;
+            j = 0;
+            setTimeout(escribir, 160);
+        }
+    }
+}
+
+function iniciar() {
+    document.getElementById("terminal").innerHTML = "";
+    i = 0;
+    j = 0;
+    escribir();
+}
+</script>
+
+</body>
+</html>
